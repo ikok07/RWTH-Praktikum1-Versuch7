@@ -18,7 +18,16 @@ public:
   std::string getName() const;
   std::string getBirthday() const;
   std::string getAddress() const;
+    void setStudentId(unsigned int id);
+    void setName(std::string name);
+    void setBirthday(std::string birthday);
+    void setAddress(std::string address);
+
   void print() const;
+
+  bool operator<(const Student& other) const {
+    return this->studentId < other.studentId;
+  }
 
 private:
   unsigned int studentId;

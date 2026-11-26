@@ -51,6 +51,34 @@ std::string Student::getBirthday() const { return birthday; }
 std::string Student::getAddress() const { return address; }
 
 /**
+ * @brief Sets the student id
+ *
+ * @param id Matrikelnummer of the student
+ */
+void Student::setStudentId(unsigned int id) {this->studentId = id;}
+
+/**
+ * @brief Sets the student's name
+ *
+ * @param name Student name
+ */
+void Student::setName(std::string name) {this->name = name;}
+
+/**
+ * @brief Sets the student's birthday
+ *
+ * @param birthday Birthday string
+ */
+void Student::setBirthday(std::string birthday) {this->birthday = birthday;}
+
+/**
+ * @brief Sets the student's address
+ *
+ * @param address Student's address
+ */
+void Student::setAddress(std::string address) {this->address = address;}
+
+/**
  * @brief Creates a student based on data collected by the user
  *
  * @return Student
