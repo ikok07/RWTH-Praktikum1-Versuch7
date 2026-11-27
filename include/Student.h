@@ -5,6 +5,7 @@
 #ifndef STUDENT_H_
 #define STUDENT_H_
 
+#include <ostream>
 #include <string>
 
 class Student {
@@ -27,6 +28,14 @@ public:
 
   bool operator<(const Student& other) const {
     return this->studentId < other.studentId;
+  }
+
+  bool operator>(const Student& other) const {
+    return this->studentId > other.studentId;
+  }
+
+  bool operator==(const Student& other) const {
+    return this->studentId == other.studentId;
   }
 
 private:

@@ -113,3 +113,8 @@ void Student::print() const {
   std::cout << name << ", MatNr. " << studentId << ", geb. am " << birthday
             << ", wohnhaft in " << address << std::endl;
 }
+
+std::ostream& operator<<(std::ostream& os, const Student& obj) {
+    os << obj.getStudentId() << std::endl << obj.getName() << std::endl << obj.getBirthday() << std::endl << obj.getAddress() << std::endl;
+    return os;
+}
