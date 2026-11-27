@@ -45,4 +45,6 @@ private:
   std::string address;
 };
 
+std::ostream& operator<<(std::ostream& os, const Student& obj);
+
 #endif

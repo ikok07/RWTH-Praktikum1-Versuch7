@@ -13,6 +13,8 @@
 
 #include "Student.h"
 
+typedef std::vector<Student> StudentList;
+
 /**
  * @brief Opens a file with the specified open flags
  *
@@ -35,6 +37,30 @@ static std::fstream openFile(const std::string& message, const std::ios_base::op
   } while (!file);
 
   return file;
+}
+
+/**
+ * @brief Prints the list in the desired order
+ *
+ * @param studentList Students list
+ * @param reversed Whether it should print the list in reverse order
+ */
+static void printList(const StudentList& studentList, bool reversed = false) {
+  if (!studentList.empty()) {
+    auto print = [](const Student& student) {
+      student.print();
+    };
+
+    std::cout << "Inhalt der Liste in fortlaufender Reihenfolge:"
+              << std::endl;
+    if (reversed) {
+      std::for_each(studentList.rbegin(), studentList.rend(), print);
+    } else {
+      std::for_each(studentList.begin(), studentList.end(), print);
+    }
+  } else {
+    std::cout << "Die Liste ist leer!\n\n";
+  }
 }
 
 int main() {
@@ -71,7 +97,8 @@ int main() {
               << "(5): Datenbank ausgeben" << std::endl
               << "(6): Datenbank in umgekehrter Reihenfolge ausgeben" << std::endl
               << "(7): Daten aus einer Datei einlesen" << std::endl
-              << "(8): Daten in eine Datei sichern"
+              << "(8): Daten in eine Datei sichern" << std::endl
+              << "(9): Datenbank nach Matrikelnummer sortieren" << std::endl
               << std::endl
               << "(0): Beenden" << std::endl;
     std::cin >> choice;
@@ -115,49 +142,28 @@ int main() {
       std::cin >> studentId;
       std::cin.ignore(10, '\n');
 
-      auto cursor = studentList.begin();
+      auto found = std::find_if(studentList.begin(), studentList.end(), [studentId](const Student& student) {
+        return student.getStudentId() == studentId;
+      });
 
-      bool recordFound = false;
-      while (cursor != studentList.end()) {
-        if (cursor->getStudentId() == studentId) {
-          std::cout << "Folgender Eintrag wurde geloescht:" << std::endl;
-          cursor->print();
-          studentList.erase(cursor);
-          recordFound = true;
-          break;
-        }
-        ++cursor;
-      }
-
-      if (!recordFound) {
+      if (found != studentList.end()) {
+        std::cout << "Folgender Eintrag wurde geloescht:" << std::endl;
+        found->print();
+        studentList.erase(found);
+      } else {
         std::cout << "Keinen Student mit dieser Matrikelnummer gefunden!"
                   << std::endl;
       }
+
       break;
     }
     // Datenbank vorwaerts ausgeben
     case '5':
-      if (!studentList.empty()) {
-        std::cout << "Inhalt der Liste in fortlaufender Reihenfolge:"
-                  << std::endl;
-        std::for_each(studentList.begin(), studentList.end(), [](Student& student) {
-          student.print();
-        });
-      } else {
-        std::cout << "Die Liste ist leer!\n\n";
-      }
+      printList(studentList);
       break;
 
     case '6':
-      if (!studentList.empty()) {
-        std::cout << "Inhalt der Liste in umgekehrter Reihenfolge:"
-                  << std::endl;
-        std::for_each(studentList.rbegin(), studentList.rend(), [](Student& student) {
-          student.print();
-        });
-      } else {
-        std::cout << "Die Liste ist leer!\n\n";
-      }
+      printList(studentList, true);
       break;
     case '7': {
       std::fstream file = openFile("Bitte geben Sie den vollständigen Pfad zur Datei an, von der die Liste gefüllt werden soll.");
@@ -244,13 +250,20 @@ int main() {
       std::fstream file = openFile("Bitte geben Sie den vollständigen Pfad zur Datei an, wo die Daten gesichert werden sollen.", std::ios::out);
 
       for (auto& it : studentList) {
-          file << it.getStudentId() << std::endl << it.getName() << std::endl << it.getBirthday() << std::endl << it.getAddress() << std::endl;
+          file << it;
       }
 
       file.close();
       std::cout << studentList.size() << " Rekorden wurden in die gewählte Datei gespeichert." << std::endl;
       break;
     }
+      case '9': {
+        std::sort(studentList.begin(), studentList.end(), [](const Student& a, const Student& b) {
+          return a.getStudentId() < b.getStudentId();
+        });
+        std::cout << "Datenbank wurde sortiert!" << std::endl;
+        printList(studentList);
+      }
     case '0':
       std::cout << "Das Programm wird nun beendet";
       break;
