@@ -13,6 +13,30 @@
 
 #include "Student.h"
 
+/**
+ * @brief Opens a file with the specified open flags
+ *
+ * @param message Message to display before requiring user input
+ * @param flags File open flags
+ * @return File stream
+ */
+static std::fstream openFile(const std::string& message, const std::ios_base::openmode flags = std::ios::in) {
+  std::fstream file;
+
+  do {
+    std::string inputFile;
+    std::cout << message << std::endl;
+    std::getline(std::cin, inputFile);
+
+    file = std::fstream(inputFile, flags);
+    if (!file) {
+      std::cout << "Die Datei konnte nicht gefunden werden!" << std::endl;
+    }
+  } while (!file);
+
+  return file;
+}
+
 int main() {
   std::vector<Student> studentList;
   Student student;
@@ -46,7 +70,8 @@ int main() {
               << "(4): Datenelement löschen" << std::endl
               << "(5): Datenbank ausgeben" << std::endl
               << "(6): Datenbank in umgekehrter Reihenfolge ausgeben" << std::endl
-              << "(7): Daten aus einer Datei einlesen"
+              << "(7): Daten aus einer Datei einlesen" << std::endl
+              << "(8): Daten in eine Datei sichern"
               << std::endl
               << "(0): Beenden" << std::endl;
     std::cin >> choice;
@@ -135,18 +160,7 @@ int main() {
       }
       break;
     case '7': {
-      std::ifstream file;
-
-      do {
-        std::string inputFile;
-        std::cout << "Bitte geben Sie den vollständigen Pfad zur Datei an, von der die Liste gefüllt werden soll. " << std::endl;
-        std::cin >> inputFile;
-
-        file = std::ifstream(inputFile);
-        if (!file) {
-          std::cout << "Die Datei konnte nicht gefunden werden!" << std::endl;
-        }
-      } while (!file);
+      std::fstream file = openFile("Bitte geben Sie den vollständigen Pfad zur Datei an, von der die Liste gefüllt werden soll.");
 
       // Temporary vector before modifying the main studentList
       std::vector<Student> temp;
@@ -205,6 +219,8 @@ int main() {
           }
         }
 
+        file.close();
+
         do {
           std::cout << "Sollen die Daten zu den bereits verfügbaren Rekorden hinzugefügt werden (gefiltert nach Matrikelnummer) oder sollen sie diese ersetzen? (h/e)" << std::endl;
           std::cin >> choice;
@@ -222,7 +238,19 @@ int main() {
         }
 
         std::cout << studentsCount << " Rekorden wurden hinzugefügt" << std::endl;
+        break;
       }
+    case '8': {
+      std::fstream file = openFile("Bitte geben Sie den vollständigen Pfad zur Datei an, wo die Daten gesichert werden sollen.", std::ios::out);
+
+      for (auto& it : studentList) {
+          file << it.getStudentId() << std::endl << it.getName() << std::endl << it.getBirthday() << std::endl << it.getAddress() << std::endl;
+      }
+
+      file.close();
+      std::cout << studentList.size() << " Rekorden wurden in die gewählte Datei gespeichert." << std::endl;
+      break;
+    }
     case '0':
       std::cout << "Das Programm wird nun beendet";
       break;

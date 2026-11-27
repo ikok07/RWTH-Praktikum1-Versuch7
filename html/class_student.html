@@ -128,8 +128,17 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aedba04a06cb361fa6cc19ad321a0b721"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gibt den Geburtstag der Studierenden zurueck.  <br /></td></tr>
 <tr class="memitem:af1f1cfba4f137fb2a44127799dc8d7c5" id="r_af1f1cfba4f137fb2a44127799dc8d7c5"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#af1f1cfba4f137fb2a44127799dc8d7c5">getAddress</a> () const</td></tr>
 <tr class="memdesc:af1f1cfba4f137fb2a44127799dc8d7c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gibt die Adresse der Studierenden zurueck.  <br /></td></tr>
+<tr class="memitem:a904da0c2c800bc8e42cf84b9dfdb3962" id="r_a904da0c2c800bc8e42cf84b9dfdb3962"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a904da0c2c800bc8e42cf84b9dfdb3962">setStudentId</a> (unsigned int id)</td></tr>
+<tr class="memdesc:a904da0c2c800bc8e42cf84b9dfdb3962"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the student id.  <br /></td></tr>
+<tr class="memitem:af289cfb2ae8a57077bd91062b9769719" id="r_af289cfb2ae8a57077bd91062b9769719"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af289cfb2ae8a57077bd91062b9769719">setName</a> (std::string name)</td></tr>
+<tr class="memdesc:af289cfb2ae8a57077bd91062b9769719"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the student's name.  <br /></td></tr>
+<tr class="memitem:a2b795f5cc6f90b73f59ae86d0f0ba488" id="r_a2b795f5cc6f90b73f59ae86d0f0ba488"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2b795f5cc6f90b73f59ae86d0f0ba488">setBirthday</a> (std::string birthday)</td></tr>
+<tr class="memdesc:a2b795f5cc6f90b73f59ae86d0f0ba488"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the student's birthday.  <br /></td></tr>
+<tr class="memitem:af217c3fd952198b1f9fcccbab46428a8" id="r_af217c3fd952198b1f9fcccbab46428a8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af217c3fd952198b1f9fcccbab46428a8">setAddress</a> (std::string address)</td></tr>
+<tr class="memdesc:af217c3fd952198b1f9fcccbab46428a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the student's address.  <br /></td></tr>
 <tr class="memitem:abdbb14cd83ef23c09f811bd1e30ddd4f" id="r_abdbb14cd83ef23c09f811bd1e30ddd4f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abdbb14cd83ef23c09f811bd1e30ddd4f">print</a> () const</td></tr>
 <tr class="memdesc:abdbb14cd83ef23c09f811bd1e30ddd4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gibt alle Daten der Studierenden in einer Zeile aus.  <br /></td></tr>
+<tr class="memitem:a44b0dc0efbc95f687706f28363e897db" id="r_a44b0dc0efbc95f687706f28363e897db"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a44b0dc0efbc95f687706f28363e897db">operator&lt;</a> (const <a class="el" href="class_student.html">Student</a> &amp;other) const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -307,6 +316,31 @@ Static Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a44b0dc0efbc95f687706f28363e897db" name="a44b0dc0efbc95f687706f28363e897db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44b0dc0efbc95f687706f28363e897db">&#9670;&#160;</a></span>operator&lt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Student::operator&lt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_student.html">Student</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="abdbb14cd83ef23c09f811bd1e30ddd4f" name="abdbb14cd83ef23c09f811bd1e30ddd4f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abdbb14cd83ef23c09f811bd1e30ddd4f">&#9670;&#160;</a></span>print()</h2>
 
@@ -323,6 +357,106 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Gibt alle Daten der Studierenden in einer Zeile aus. </p>
+
+</div>
+</div>
+<a id="af217c3fd952198b1f9fcccbab46428a8" name="af217c3fd952198b1f9fcccbab46428a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af217c3fd952198b1f9fcccbab46428a8">&#9670;&#160;</a></span>setAddress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Student::setAddress </td>
+          <td>(</td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>address</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the student's address. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td><a class="el" href="class_student.html">Student</a>'s address </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2b795f5cc6f90b73f59ae86d0f0ba488" name="a2b795f5cc6f90b73f59ae86d0f0ba488"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b795f5cc6f90b73f59ae86d0f0ba488">&#9670;&#160;</a></span>setBirthday()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Student::setBirthday </td>
+          <td>(</td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>birthday</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the student's birthday. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">birthday</td><td>Birthday string </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af289cfb2ae8a57077bd91062b9769719" name="af289cfb2ae8a57077bd91062b9769719"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af289cfb2ae8a57077bd91062b9769719">&#9670;&#160;</a></span>setName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Student::setName </td>
+          <td>(</td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the student's name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td><a class="el" href="class_student.html">Student</a> name </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a904da0c2c800bc8e42cf84b9dfdb3962" name="a904da0c2c800bc8e42cf84b9dfdb3962"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a904da0c2c800bc8e42cf84b9dfdb3962">&#9670;&#160;</a></span>setStudentId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Student::setStudentId </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the student id. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Matrikelnummer of the student </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

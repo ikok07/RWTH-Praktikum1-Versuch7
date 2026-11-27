@@ -45,7 +45,7 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"_list_8cpp.html"
+"_student_8cpp.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
